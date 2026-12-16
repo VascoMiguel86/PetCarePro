@@ -1,0 +1,50 @@
+@page "/clients"
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.Web
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@inject AppDbContext Db
+@rendermode InteractiveServer
+
+<PageTitle>Clients</PageTitle>
+
+<h1>Clients</h1>
+
+@if (clients is null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Zipcode</th>
+                <th>City</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var client in clients)
+            {
+                <tr>
+                    <td>@client.Id</td>
+                    <td>@client.Name</td>
+                    <td>@client.Address</td>
+                    <td>@client.Zipcode</td>
+                    <td>@client.City</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+ @code{
+    private List<Client>? clients;
+
+    protected override async Task OnInitializedAsync()
+    {
+        clients = await Db.Clients.ToListAsync();
+    }
+}
+
