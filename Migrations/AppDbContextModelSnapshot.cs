@@ -13,7 +13,7 @@ namespace PetCarePro.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.12");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("Client", b =>
                 {
@@ -39,7 +39,7 @@ namespace PetCarePro.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Clients", (string)null);
+                    b.ToTable("Clients");
 
                     b.HasData(
                         new
@@ -78,33 +78,45 @@ namespace PetCarePro.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Owner")
+                    b.Property<int>("OwnerId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Species")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Pets", (string)null);
+                    b.HasIndex("OwnerId");
+
+                    b.ToTable("Pets");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            Name = "Buddy",
-                            Owner = "John"
+                            Name = "Bello",
+                            OwnerId = 1,
+                            Species = "Hond"
                         },
                         new
                         {
                             Id = 2,
-                            Name = "Whiskers",
-                            Owner = "Jane"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Name = "Tweety",
-                            Owner = "Bob"
+                            Name = "Minoes",
+                            OwnerId = 2,
+                            Species = "Kat"
                         });
+                });
+
+            modelBuilder.Entity("Pet", b =>
+                {
+                    b.HasOne("Client", "Owner")
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Owner");
                 });
 #pragma warning restore 612, 618
         }

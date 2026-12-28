@@ -12,7 +12,7 @@ namespace PetCarePro.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.CreateTable(
+            _ = migrationBuilder.CreateTable(
                 name: "Clients",
                 columns: table => new
                 {
@@ -25,10 +25,10 @@ namespace PetCarePro.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Clients", x => x.Id);
+                    _ = table.PrimaryKey("PK_Clients", x => x.Id);
                 });
 
-            migrationBuilder.CreateTable(
+            _ = migrationBuilder.CreateTable(
                 name: "Pets",
                 columns: table => new
                 {
@@ -39,10 +39,10 @@ namespace PetCarePro.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Pets", x => x.Id);
+                    _ = table.PrimaryKey("PK_Pets", x => x.Id);
                 });
 
-            migrationBuilder.InsertData(
+            _ = migrationBuilder.InsertData(
                 table: "Clients",
                 columns: new[] { "Id", "Address", "City", "Name", "Zipcode" },
                 values: new object[,]
@@ -52,7 +52,7 @@ namespace PetCarePro.Migrations
                     { 3, "MArkt 7", "Utrecht", "Gadgets BV", "9012 EF" }
                 });
 
-            migrationBuilder.InsertData(
+            _ = migrationBuilder.InsertData(
                 table: "Pets",
                 columns: new[] { "Id", "Name", "Owner" },
                 values: new object[,]
@@ -66,10 +66,10 @@ namespace PetCarePro.Migrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(
+            _ = migrationBuilder.DropTable(
                 name: "Clients");
 
-            migrationBuilder.DropTable(
+            _ = migrationBuilder.DropTable(
                 name: "Pets");
         }
     }
