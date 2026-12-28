@@ -1,0 +1,46 @@
+@page "/pets"
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.Web
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@inject AppDbContext Db
+@rendermode InteractiveServer
+
+<PageTitle>Pets</PageTitle>
+
+<h1>Pets</h1>
+
+@if (pets is null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Owner</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var pet in pets)
+            {
+                <tr> 
+                    <td>@pet.Id</td>
+                    <td>@pet.Name</td>
+                    <td>@pet.Owner</td>       
+   
+                 </tr>
+            }
+        </tbody>
+    </table>
+}
+@code{
+    private List<Pet>? pets;
+
+    protected override async Task OnInitializedAsync()
+    {
+        pets = await Db.Pets.ToListAsync();
+    }
+}
